@@ -22,3 +22,41 @@ The data are stored in `/var/lib/elasticsearch/ossec`
 
 Backup data:
 
+```
+# mkdir /home/elastic
+
+# chown elasticsearch:elasticsearch /home/elastic
+
+# curl -0 -v -X POST 'localhost:9200/_snapshot/backup' \
+> -H "Expect:" \
+> -H 'Content-Type: text/json; charset=utf-8' \
+> -d @- << EOF
+> {
+>     "type": "fs",
+>     "settings": {
+>       "compress": true,
+>       "location": "/home/elastic/data"
+>     }
+> }
+> EOF
+* About to connect() to localhost port 9200 (#0)
+*   Trying 127.0.0.1... connected
+* Connected to localhost (127.0.0.1) port 9200 (#0)
+> POST /_snapshot/backup HTTP/1.0
+> User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.21 Basic ECC zlib/1.2.3 libidn/1.18 libssh2/1.4.2
+> Host: localhost:9200
+> Accept: */*
+> Content-Type: text/json; charset=utf-8
+> Content-Length: 102
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Content-Type: application/json; charset=UTF-8
+< Content-Length: 21
+<
+* Closing connection #0
+{"acknowledged":true}
+
+# curl -XGET 'localhost:9200/_snapshot'
+{"backup":{"type":"fs","settings":{"compress":"true","location":"/home/elastic/data"}}}
+
