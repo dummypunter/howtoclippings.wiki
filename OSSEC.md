@@ -51,7 +51,7 @@ source $sshsrc
 source $susrc
 
 set timeout 900
-send "echo \"INFO: Starting.\"; for i in `sudo find $args 2>/dev/null | grep -v -f zgrep`;do sudo tail \$i >/dev/null 2>&1 && sha1=`sudo sha1sum \$i | cut -d \" \" -f 1` && echo FWD: `sudo stat --printf \"%s:%a:%u:%g\" \$i`:xxx:\$sha1 \$i; done; exit\r"
+send "echo \"INFO: Starting.\"; for i in `sudo find $args 2>/dev/null | grep -v -f exclude`;do sudo tail \$i >/dev/null 2>&1 && sha1=`sudo sha1sum \$i | cut -d \" \" -f 1` && echo FWD: `sudo stat --printf \"%s:%a:%u:%g\" \$i`:xxx:\$sha1 \$i; done; exit\r"
 send "exit\r"
 
 expect {
@@ -67,6 +67,8 @@ expect {
 
 exit 0;
 ```
+
+At the home directory of the ossec user in the monitored server, the file `exclude` MUST be present. In the file a list of regex will be matched against the files and any match will be excluded from monitoring.
 
 Enable the agentless monitoring:
 
