@@ -18,5 +18,7 @@ $ curl -XGET 'localhost:9200'
 }
 ```
 
+The data are stored in `/var/lib/elasticsearch/ossec`
+
 Backup data:
 
