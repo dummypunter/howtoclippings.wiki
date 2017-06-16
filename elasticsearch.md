@@ -71,3 +71,48 @@ Backup data:
     }
 }
 
+
+To install plugin:
+
+- create symlink for java and put it in /sbin
+- download the zip file
+
+```
+# cd /usr/share/elasticsearchcd /usr/share/elasticsearch
+
+# ./bin/plugin -i migration -u file:///home/user/elasticsearch-migration-1.19.zip
+```
+
+```
+# curl -0 -v -X PUT 'localhost:9200/_snapshot/backup/snapshot_1?wait_for_completion=true'
+* About to connect() to localhost port 9200 (#0)
+*   Trying 127.0.0.1... connected
+* Connected to localhost (127.0.0.1) port 9200 (#0)
+> PUT /_snapshot/backup/snapshot_1?wait_for_completion=true HTTP/1.0
+> User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.21 Basic ECC zlib/1.                                2.3 libidn/1.18 libssh2/1.4.2
+> Host: localhost:9200
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Content-Type: application/json; charset=UTF-8
+< Content-Length: 12103
+<
+{"snapshot":{"snapshot":"snapshot# curl -0 -v -X PUT 'localhost:9200/_snapshot/backup/snapshot_1?wai                                t_for_completion=true'
+* About to connect() to localhost port 9200 (#0)
+*   Trying 127.0.0.1... connected
+* Connected to localhost (127.0.0.1) port 9200 (#0)
+> PUT /_snapshot/backup/snapshot_1?wait_for_completion=true HTTP/1.0
+> User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.21 Basic ECC zlib/1.                                2.3 libidn/1.18 libssh2/1.4.2
+> Host: localhost:9200
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Content-Type: application/json; charset=UTF-8
+< Content-Length: 12103
+<
+{"snapshot":{"snapshot":"snapshot
+...
+```
+
