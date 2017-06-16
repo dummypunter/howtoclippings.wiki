@@ -11,7 +11,7 @@ Needed commands with sudo access, without password in the target server:
 /usr/bin/tail
 
 # visudo
-ssec   ALL=(ALL)       NOPASSWD:/bin/find, /usr/bin/stat, /usr/bin/sha1sum, /usr/bin/tail
+ossec   ALL=(ALL)       NOPASSWD:/bin/find, /usr/bin/stat, /usr/bin/sha1sum, /usr/bin/tail
 ```
 
 OSSEC Server
