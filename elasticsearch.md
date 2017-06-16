@@ -57,6 +57,17 @@ Backup data:
 * Closing connection #0
 {"acknowledged":true}
 
-# curl -XGET 'localhost:9200/_snapshot'
-{"backup":{"type":"fs","settings":{"compress":"true","location":"/home/elastic/data"}}}
+# curl -XGET 'localhost:9200/_snapshot' | python -m json.tool
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0    87    0    87    0     0  42793      0 --:--:-- --:--:-- --:--:--     0
+{
+    "backup": {
+        "settings": {
+            "compress": "true",
+            "location": "/home/elastic/data"
+        },
+        "type": "fs"
+    }
+}
 
