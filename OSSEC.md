@@ -1,17 +1,18 @@
 Needed commands with sudo access, without password in the target server:
 
-`# which find`
-`/bin/find`
-`# which stat`
-`/usr/bin/stat`
-`# which sha1sum`
-`/usr/bin/sha1sum`
-`# which tail`
-`/usr/bin/tail`
+```
+# which find
+/bin/find
+# which stat
+/usr/bin/stat
+# which sha1sum
+/usr/bin/sha1sum
+# which tail
+/usr/bin/tail
 
-`# visudo`
-`ssec   ALL=(ALL)       NOPASSWD:/bin/find, /usr/bin/stat, /usr/bin/sha1sum, /usr/bin/tail`
-
+# visudo
+ssec   ALL=(ALL)       NOPASSWD:/bin/find, /usr/bin/stat, /usr/bin/sha1sum, /usr/bin/tail
+```
 
 OSSEC Server
 ```
