@@ -1,3 +1,9 @@
+Check OSSEC version:
+```
+[root@ossec ossec]# ./bin/ossec-execd -V
+
+OSSEC HIDS v2.8 - Trend Micro Inc.
+```
 Needed commands with sudo access, without password in the target server:
 
 ```
