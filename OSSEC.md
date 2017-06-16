@@ -1,6 +1,6 @@
 Check OSSEC version:
 ```
-[root@ossec ossec]# ./bin/ossec-execd -V
+[root@ossec ossec]# /var/ossec/bin/ossec-execd -V
 
 OSSEC HIDS v2.8 - Trend Micro Inc.
 ```
