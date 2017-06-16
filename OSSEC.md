@@ -1,3 +1,27 @@
+Upgrade OSSEC:
+
+Download public key and import it to keyring:
+
+`$ wget https://ossec.github.io/files/OSSEC-ARCHIVE-KEY.asc`
+
+```
+gpg: /home/user/.gnupg/trustdb.gpg: trustdb created
+gpg: key 2D8387B7: public key "Scott R. Shinn <scott@atomicorp.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1  (RSA: 1)
+```
+
+Download new release tarball and check integrity:
+
+```
+$ gpg ossec-hids-2.8.3.tar.gz.asc
+gpg: Signature made Tue 20 Dec 2016 06:35:58 PM EET using RSA key ID 2D8387B7
+gpg: Good signature from "Scott R. Shinn <scott@atomicorp.com>"
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: B50F B194 7A0A E311 45D0  5FAD EE1B 0E6B 2D83 87B7
+```
+
 Check OSSEC version:
 ```
 [root@ossec ossec]# /var/ossec/bin/ossec-execd -V
