@@ -17,4 +17,9 @@ $ vboxmanage snapshot "ossec-vm-2.8.1" delete OSSEC_10142015
 $ vboxmanage snapshot "ossec-vm-2.8.1" take 20170616 --description Before_upgrade --live
 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
 Snapshot taken. UUID: 0fafb884-ff2a-44c7-978e-f7de321ed8eb
+
+$ vboxmanage snapshot "ossec-vm-2.8.1" list
+   Name: 20170616 (UUID: 0fafb884-ff2a-44c7-978e-f7de321ed8eb) *
+   Description:
+Before_upgrade
 ```
