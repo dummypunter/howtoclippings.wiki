@@ -22,6 +22,9 @@ gpg:          There is no indication that the signature belongs to the owner.
 Primary key fingerprint: B50F B194 7A0A E311 45D0  5FAD EE1B 0E6B 2D83 87B7
 ```
 
+Extract tarball and run the install.sh script. After the upgrade check the permissions of /var/ossec/.ssh. The folder must belong to ossec user.
+
+
 Check OSSEC version:
 ```
 [root@ossec ossec]# /var/ossec/bin/ossec-execd -V
