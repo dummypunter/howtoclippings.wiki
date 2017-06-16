@@ -14,7 +14,9 @@ Needed commands with sudo access, without password in the target server:
 ossec   ALL=(ALL)       NOPASSWD:/bin/find, /usr/bin/stat, /usr/bin/sha1sum, /usr/bin/tail
 ```
 
-OSSEC Server
+OSSEC Server:
+
+Linux integrity script with sudo:
 ```
 [root@ossec ossec]# cat agentless/ssh_integrity_check_linux_sudo
 #!/usr/bin/env expect
@@ -65,3 +67,27 @@ expect {
 
 exit 0;
 ```
+
+Enable the agentless monitoring:
+
+`# /var/ossec/bin/ossec-control enable agentless`
+
+And provide the SSH authentication to the host you want to access. For Cisco devices (PIX, routers, etc), you need to provide an additional parameter for the enable password. The same thing applies if you want to add support for “su”, it must be the additional parameter. In this example, I am adding a Linux box (example.net) and a PIX firewall (pix.fw.local):
+```
+# /var/ossec/agentless/register_host.sh add root@example.net mypass1
+  *Host root@example.netl added.
+# /var/ossec/agentless/register_host.sh add pix@pix.fw.local pixpass enablepass
+  *Host pix@pix.fw.local added.
+
+# /var/ossec/agentless/register_host.sh list
+  *Available hosts:
+pix@pix.fw.local
+root@example.net
+```
+*Note* `register_host.sh` is a shell script, special characters may need to be escaped to not be interpreted by the shell.
+
+If you want to use public key authentication instead of passwords, you need to provide NOPASS as the password and create the public key:
+
+`# sudo -u ossec ssh-keygen`
+
+It will create the public keys inside `/var/ossec/.ssh`. After that, just scp the public key to the remote box and your password less connection should work.
