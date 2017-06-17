@@ -84,7 +84,10 @@ source $sshsrc
 source $susrc
 
 set timeout 900
-send "echo \"INFO: Starting.\"; for i in `sudo find $args 2>/dev/null | grep -v -f exclude`;do sudo tail \$i >/dev/null 2>&1 && sha1=`sudo sha1sum \$i | cut -d \" \" -f 1` && echo FWD: `sudo stat --printf \"%s:%a:%u:%g\" \$i`:xxx:\$sha1 \$i; done; exit\r"
+
+if { ![ file exists exclude.txt ] } { send "touch exclude.txt\r" }
+
+send "echo \"INFO: Starting.\"; for i in `sudo find $args 2>/dev/null | grep -v -f exclude.txt`;do sudo tail \$i >/dev/null 2>&1 && sha1=`sudo sha1sum \$i | cut -d \" \" -f 1` && echo FWD: `sudo stat --printf \"%s:%a:%u:%g\" \$i`:xxx:\$sha1 \$i; done; exit\r"
 send "exit\r"
 
 expect {
